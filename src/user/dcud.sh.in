@@ -17,6 +17,14 @@ pidof[pystray]=0
 pidof[notifyd]=0
 
 
+function _usage() {
+    cat <<EOF
+@PACKAGE_NAME@ @PACKAGE_VERSION@
+Usage:
+   ${myname} start | status | stop | settings | help | version
+EOF
+}
+
 function _write_pidfile() {
     mkdir -p ${piddir}
     ps -p ${mypid} -opid= -oargs= > ${pidfile}
@@ -108,27 +116,19 @@ function _settings() {
 }
 
 case ${1:-status} in
-    start)
-        _start
-        ;;
-    stop)
-        _stop
-        ;;
-    status)
-        _status
-        ;;
+    start) _start ;;
+    stop) _stop ;;
+    status) _status ;;
     restart)
         _stop ||:
         exec $0 start
         ;;
-    settings)
-        _settings
-        ;;
-    help)
-        echo "# @PACKAGE_NAME@ @PACKAGE_VERSION@"
-        ;;
-    *)
-        echo "ERROR '$1'"
-        exit 1
-        ;;
+    settings) _settings ;;
+    '-h') ;&
+    '--help') ;&
+    help) _usage ;;
+    '-v') ;&
+    '--version') ;&
+    version) echo '@PACKAGE_VERSION@' ;;
+    *) echo "ERROR '$1'" ; _usage ; exit 1 ;;
 esac
