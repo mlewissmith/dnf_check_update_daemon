@@ -85,27 +85,22 @@ function _stop() {
 }
 
 function _settings() {
-    local _autostart=
     local xdg_autostart_dir="${XDG_CONFIG_HOME:-${HOME}/.config/autostart}"
     [[ -d "${xdg_autostart_dir}" ]] || return
-    local _desktopfile="${xdg_autostart_dir}/@PACKAGE_NAME@.desktop"
-    echo "Autostart '${myname}' on login?"
-    select _autostart in yes no
+    local _dcud_desktopfile="@_dcud_desktop@"
+    [[ -e "${_dcud_desktopfile}" ]] || return
+    local _user_desktopfile="${xdg_autostart_dir}/@PACKAGE_NAME@.desktop"
+    echo "Autostart '${myname}' on session start?"
+    local _reply=
+    select _reply in yes no
     do
-        case $_autostart in
+        case $_reply in
             yes)
-cat <<EOF> ${_desktopfile}
-[Desktop Entry]
-Name=@PACKAGE_NAME@
-Terminal=false
-Type=Application
-StartupNotify=false
-Exec=${myname} start
-EOF
+                ln -fsv "${_dcud_desktopfile}" "${_user_desktopfile}"
                 break
                 ;;
             no)
-                rm -fv "${_desktopfile}"
+                rm -fv "${_user_desktopfile}"
                 break
                 ;;
         esac
