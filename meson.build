@@ -7,6 +7,7 @@ project(
     ## define options in file 'meson.options'
     ## expand options in 'configx' below
     #'packages_db=/var/cache/dnf/packages.db',
+    #'updates_txt=/var/run/dnf_check_update_daemon.txt',
   ],
 )
 

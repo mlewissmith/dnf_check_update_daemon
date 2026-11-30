@@ -1,0 +1,16 @@
+## -*- shell-script -*-
+## https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion.html
+## https://iridakos.com/programming/2018/03/01/bash-programmable-completion-tutorial
+
+
+_completions()
+{
+    local opts
+    opts+=("start")
+    opts+=("status")
+    opts+=("stop")
+    opts+=("settings")
+    COMPREPLY=($(compgen -W "${opts[*]}" "${COMP_WORDS[1]}"))
+}
+
+complete -F _completions @__dcud_sh_name@
