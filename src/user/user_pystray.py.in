@@ -7,10 +7,15 @@ import subprocess
 updates_txt = os.getenv('@PACKAGE_VARNAME@_TXT', '@updates_txt@')
 assert os.path.exists(updates_txt)
 
-icon_image = Image.new('RGB', (32,32), "cyan")
-
-def _status(i,q):
-    subprocess.run(['cat', updates_txt])
+def _list(i,q):
+    subprocess.run(['zenity',
+                    '--text-info',
+                    '--title=Updates available',
+                    '--width=768',
+                    '--height=576',
+                    '--timeout=30',
+                    '--font=monospace',
+                    f'--filename={updates_txt}'])
 
 def _stop(i,q):
     i.stop()
@@ -18,21 +23,15 @@ def _stop(i,q):
 # default backend 'appindicator' does not support default action
 # gtk backend supports default action (envvar PYSTRAY_BACKEND=gtk)
 pystray_icon = pystray.Icon(
-    "NAME",
-    icon_image,
+    "@PACKAGE_NAME@",
+    Image.new('RGB', (32,32), "cyan"),
     "TITLE",
     menu=pystray.Menu(
-        pystray.MenuItem("status",
-                         _status,
-                         default=True),
-        pystray.MenuItem("stop",
-                         _stop),
+        pystray.MenuItem("List", _list, default=True),
+        pystray.MenuItem("Quit", _stop),
     )
 )
-
 pystray_icon.run()
-
-
 
 ### some ideas from
 ### https://stackoverflow.com/questions/66286498/can-should-i-use-asyncio-instead-of-threading-with-pystray

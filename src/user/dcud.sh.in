@@ -65,7 +65,7 @@ function _start() {
         $__user_notifyd_sh &
         pidof[notifyd]=$!
 
-        $__user_pystray_py &
+        PYSTRAY_BACKEND=gtk $__user_pystray_py &
         pidof[pystray]=$!
 
         while true
