@@ -10,6 +10,6 @@ do
     [[ -s ${updates_txt} ]] &&
         $__notify_send -u normal -t 5000 -i dialog-warning -- "Updates available:" "$(<${updates_txt})"
     $__inotifywait -qq -eclose_write ${updates_txt} &
-    trap "kill $!" EXIT
+    trap "kill $! 2>/dev/null" EXIT
     wait $!
 done
