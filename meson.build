@@ -14,7 +14,8 @@ _package_bugreport   = 'https://github.com/mlewissmith/dnf_check_update_daemon/i
 _package_url         = 'https://github.com/mlewissmith/dnf_check_update_daemon'
 _package_summary     = 'Notify users of available package updates'
 _package_description = '''
-[DESCRIPTION]
+Maintain up-to-date human readable list of available package updates.
+Notify users of available package updates.
 '''
 
 ################################################################################
