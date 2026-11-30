@@ -81,7 +81,7 @@ function _start() {
 
 function _stop() {
     local _pid=$(_read_pidfile)
-    [[ -n ${_pid} ]] && kill ${_pid} 2>/dev/null 
+    [[ -n ${_pid} ]] && kill ${_pid} 2>/dev/null
 }
 
 function _settings() {

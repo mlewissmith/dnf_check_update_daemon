@@ -25,7 +25,7 @@ def _stop(i,q):
 pystray_icon = pystray.Icon(
     "@PACKAGE_NAME@",
     Image.new('RGB', (32,32), "cyan"),
-    "TITLE",
+    "@PACKAGE_NAME@",
     menu=pystray.Menu(
         pystray.MenuItem("List", _list, default=True),
         pystray.MenuItem("Quit", _stop),
