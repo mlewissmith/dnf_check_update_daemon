@@ -13,4 +13,4 @@ _completions()
     COMPREPLY=($(compgen -W "${opts[*]}" "${COMP_WORDS[1]}"))
 }
 
-complete -F _completions @__dcud_sh_name@
+complete -F _completions $(basename @__dcud_sh@)
