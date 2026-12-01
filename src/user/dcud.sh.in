@@ -10,8 +10,8 @@ piddir="${XDG_RUNTIME_DIR}/@PACKAGE_NAME@"
 pidfile="${piddir}/${DISPLAY}"
 
 updates_txt=${DNF_CHECK_UPDATE_DAEMON_TXT:-@updates_txt@}
-__user_pystray_py="@__user_pystray_py@"
-__user_notifyd_sh="@__user_notifyd_sh@"
+user_pystray_py="@__user_pystray_py@"
+user_notifyd_sh="@__user_notifyd_sh@"
 declare -A pidof
 pidof[pystray]=0
 pidof[notifyd]=0
@@ -70,10 +70,10 @@ function _start() {
         _write_pidfile
         trap "rm ${pidfile}; pkill -P ${mypid}" EXIT
 
-        $__user_notifyd_sh &
+        ${user_notifyd_sh} &
         pidof[notifyd]=$!
 
-        PYSTRAY_BACKEND=gtk $__user_pystray_py &
+        PYSTRAY_BACKEND=gtk ${user_pystray_py} &
         pidof[pystray]=$!
 
         while true
@@ -95,20 +95,20 @@ function _stop() {
 function _settings() {
     local xdg_autostart_dir="${XDG_CONFIG_HOME:-${HOME}/.config/autostart}"
     [[ -d "${xdg_autostart_dir}" ]] || return
-    local _dcud_desktopfile="@_dcud_desktop@"
-    [[ -e "${_dcud_desktopfile}" ]] || return
-    local _user_desktopfile="${xdg_autostart_dir}/@PACKAGE_NAME@.desktop"
+    local dcud_desktopfile="@__dcud_desktop@"
+    [[ -e "${dcud_desktopfile}" ]] || return
+    local user_desktopfile="${xdg_autostart_dir}/@PACKAGE_NAME@.desktop"
     echo "Autostart '${myname}' on session start?"
     local _reply=
     select _reply in yes no
     do
         case $_reply in
             yes)
-                ln -fsv "${_dcud_desktopfile}" "${_user_desktopfile}"
+                ln -fsv "${dcud_desktopfile}" "${user_desktopfile}"
                 break
                 ;;
             no)
-                rm -fv "${_user_desktopfile}"
+                rm -fv "${user_desktopfile}"
                 break
                 ;;
         esac

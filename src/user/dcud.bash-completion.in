@@ -16,4 +16,4 @@ _completions()
     fi
 }
 
-complete -F _completions @__dcud_sh_name@
+complete -F _completions $(basename @__dcud_sh@)
