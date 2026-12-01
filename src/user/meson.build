@@ -20,7 +20,7 @@ summary(
     '__user_pystray_py' : configx_user.get('__user_pystray_py'),
     '__dcud_desktop'    : configx_user.get('__dcud_desktop'),
   },
-  section: 'configx_user',
+  section: 'with-user',
 )
 
 configure_file(
@@ -74,6 +74,5 @@ install_data(
   install_dir : dependency('bash-completion',
                            required:true,
                            disabler:true).get_variable('completionsdir'),
-  install_tag : 'userX',
   rename      : fs.name(configx_user.get('__dcud_sh')),
 )

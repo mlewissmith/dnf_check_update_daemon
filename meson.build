@@ -154,8 +154,8 @@ summary({'datarootdir'       : configx.get('datarootdir'),
 
 ################################################################################
 
-configx.set('systemd_unitdir',   get_option('systemd_unitdir'))
-configx.set('systemd_presetdir', get_option('systemd_presetdir'))
+#configx.set('systemd_unitdir',   get_option('systemd_unitdir'))
+#configx.set('systemd_presetdir', get_option('systemd_presetdir'))
 
 _packages_db = '/var/cache/dnf/packages.db'
 configx.set('packages_db',
@@ -171,8 +171,6 @@ configx.set('with-user',      get_option('with-user'))
 
 summary(
   {
-    'systemd_unitdir'  : configx.get('systemd_unitdir'),
-    'systemd_presetdir': configx.get('systemd_presetdir'),
     'packages_db'      : configx.get('packages_db'),
     'updates_txt'      : configx.get('updates_txt'),
     'with-systemd'     : configx.get('with-systemd'),

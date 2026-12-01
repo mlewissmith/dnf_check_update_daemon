@@ -17,8 +17,6 @@
 
 option('packages_db',       type: 'string',  description: '(read) DNF package cache database')
 option('updates_txt',       type: 'string',  description: '(write) Human-readable list of available updates')
-option('systemd_unitdir',   type: 'string',  value: '/etc/systemd/system',        description: 'systemd installation location')
-option('systemd_presetdir', type: 'string',  value: '/etc/systemd/system-preset', description: 'systemd installation location')
 option('with-systemd',      type: 'boolean', value: true, description: 'install systemd service?')
 option('with-profile_d',    type: 'boolean', value: true, description: 'install profile.d scriptlets?')
 option('with-user',         type: 'boolean', value: true, description: 'install user executable?')
