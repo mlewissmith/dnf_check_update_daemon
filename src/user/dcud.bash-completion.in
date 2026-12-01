@@ -6,11 +6,14 @@
 _completions()
 {
     local opts
-    opts+=("start")
-    opts+=("status")
-    opts+=("stop")
-    opts+=("settings")
-    COMPREPLY=($(compgen -W "${opts[*]}" "${COMP_WORDS[1]}"))
+    if [[ $COMP_CWORD == 1 ]]
+    then
+        opts+=("start")
+        opts+=("status")
+        opts+=("stop")
+        opts+=("settings")
+        COMPREPLY=($(compgen -W "${opts[*]}" "${COMP_WORDS[1]}"))
+    fi
 }
 
 complete -F _completions @__dcud_sh_name@
