@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 import pystray
-from PIL import Image
+from PIL import Image, ImageFont, ImageDraw
 import os
 import subprocess
+import random
+import threading
+import pyinotify
+import functools
 
 updates_txt = os.getenv('@PACKAGE_VARNAME@_TXT', '@updates_txt@')
 assert os.path.exists(updates_txt)
 
-def _list(i,q):
+class Pyinotify_ProcessEvent(pyinotify.ProcessEvent):
+    def process_IN_CLOSE(self,event):
+        pass
+
+def _status(i,q):
     subprocess.run(['zenity',
                     '--text-info',
                     '--title=Updates available',
@@ -20,18 +28,48 @@ def _list(i,q):
 def _stop(i,q):
     i.stop()
 
+def drawIcon():
+    rr = random.randrange(255)
+    rg = random.randrange(255)
+    rb = random.randrange(255)
+    wc = len(open(updates_txt).readlines())
+    wcl = len(str(wc))
+    imgSize = 32
+    fntSize = int(imgSize*((3/4)**(wcl-1)))
+    img = Image.new('RGB', (imgSize,imgSize), (rr,rg,rb))
+    fnt = ImageFont.truetype(r'NotoSans-Bold.ttf', fntSize)
+    drw = ImageDraw.Draw(img)
+    drw.text( (imgSize/2,imgSize/2), str(wc),
+              anchor='mm', font=fnt, fill='white', stroke_fill='black', stroke_width=1 )
+    return img
+
+def dynamic_icon_callback(notifier,pystray_icon):
+    pystray_icon.icon = drawIcon()
+
+def dynamic_icon(i):
+    pyinotify_watchmanager = pyinotify.WatchManager()
+    pyinotify_events       = pyinotify.IN_CLOSE_WRITE
+    pyinotify_notifier     = pyinotify.Notifier(pyinotify_watchmanager, Pyinotify_ProcessEvent())
+    pyinotify_watchmanager.add_watch(updates_txt, pyinotify_events, rec=False)
+    _dynamic_icon_callback  = functools.partial(dynamic_icon_callback, pystray_icon=i)
+    pyinotify_notifier.loop(callback=_dynamic_icon_callback)
+
 # default backend 'appindicator' does not support default action
 # gtk backend supports default action (envvar PYSTRAY_BACKEND=gtk)
 pystray_icon = pystray.Icon(
     "@PACKAGE_NAME@",
-    Image.new('RGB', (32,32), "cyan"),
+    drawIcon(),
     "@PACKAGE_NAME@",
     menu=pystray.Menu(
-        pystray.MenuItem("List", _list, default=True),
+        pystray.MenuItem("Status", _status, default=True),
         pystray.MenuItem("Quit", _stop),
     )
 )
+
+dynamic_icon_thread = threading.Thread(target=dynamic_icon, args=[pystray_icon], daemon=True)
+dynamic_icon_thread.start()
 pystray_icon.run()
 
 ### some ideas from
 ### https://stackoverflow.com/questions/66286498/can-should-i-use-asyncio-instead-of-threading-with-pystray
+### https://stackoverflow.com/questions/74922884/dynamically-change-tray-icon-with-pystray
