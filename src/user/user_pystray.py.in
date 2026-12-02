@@ -6,8 +6,8 @@ import subprocess
 import random
 import threading
 import pyinotify
-import functools
 
+PACKAGE_NAME = '@PACKAGE_NAME@'
 updates_txt = os.getenv('@PACKAGE_VARNAME@_TXT', '@updates_txt@')
 assert os.path.exists(updates_txt)
 
@@ -17,31 +17,33 @@ class Pyinotify_ProcessEvent(pyinotify.ProcessEvent):
     def process_IN_CLOSE(self,event):
         self.pystray_icon.icon = drawIcon()
 
-def pystray_menuitem_status(i,q):
+def zenity():
     subprocess.run(['zenity',
                     '--text-info',
-                    '--title=Updates available',
+                    f'--title={PACKAGE_NAME}',
                     '--width=768',
                     '--height=576',
-                    '--timeout=30',
                     '--font=monospace',
-                    '--checkbox=FIXME',
                     f'--filename={updates_txt}'])
+
+def pystray_menuitem_status(i,q):
+    zenity_thread = threading.Thread(target=zenity, daemon=True)
+    zenity_thread.start()
 
 def pystray_menuitem_stop(i,q):
     i.stop()
 
 def drawIcon():
-    rr = random.randrange(255)
-    rg = random.randrange(255)
-    rb = random.randrange(255)
-    wc = len(open(updates_txt).readlines())
-    wcl = len(str(wc))
+    rr      = random.randrange(255)
+    rg      = random.randrange(255)
+    rb      = random.randrange(255)
+    wc      = len(open(updates_txt).readlines())
+    wcl     = len(str(wc))
     imgSize = 32
     fntSize = int(imgSize*((3/4)**(wcl-1)))
-    img = Image.new('RGB', (imgSize,imgSize), (rr,rg,rb))
-    fnt = ImageFont.truetype(r'NotoSans-Bold.ttf', fntSize)
-    drw = ImageDraw.Draw(img)
+    img     = Image.new('RGB', (imgSize,imgSize), (rr,rg,rb))
+    fnt     = ImageFont.truetype(r'NotoSans-Bold.ttf', fntSize)
+    drw     = ImageDraw.Draw(img)
     drw.text( (imgSize/2,imgSize/2), str(wc),
               anchor='mm', font=fnt, fill='white', stroke_fill='black', stroke_width=1 )
     return img
@@ -49,18 +51,17 @@ def drawIcon():
 def dynamic_icon(i):
     pyinotify_watchmanager = pyinotify.WatchManager()
     pyinotify_events       = pyinotify.IN_CLOSE_WRITE
-    pyinotify_notifier     = pyinotify.Notifier(pyinotify_watchmanager,
-                                                Pyinotify_ProcessEvent(pystray_icon=i))
-    pyinotify_watchmanager.add_watch(updates_txt, pyinotify_events, rec=False)
+    pyinotify_notifier     = pyinotify.Notifier(pyinotify_watchmanager, Pyinotify_ProcessEvent(pystray_icon=i))
+    pyinotify_watchmanager.add_watch(path=updates_txt, mask=pyinotify_events)
     pyinotify_notifier.loop()
 
 # default backend 'appindicator' does not support default action
 # gtk backend supports default action (envvar PYSTRAY_BACKEND=gtk)
 pystray_icon = pystray.Icon(
-    "@PACKAGE_NAME@",
-    drawIcon(),
-    "@PACKAGE_NAME@",
+    PACKAGE_NAME, icon=drawIcon(), title=PACKAGE_NAME,
     menu=pystray.Menu(
+        pystray.MenuItem(PACKAGE_NAME, None, enabled=False),
+        pystray.Menu.SEPARATOR,
         pystray.MenuItem("Status", pystray_menuitem_status, default=True),
         pystray.MenuItem("Quit", pystray_menuitem_stop),
     )
