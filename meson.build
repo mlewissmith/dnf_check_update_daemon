@@ -43,25 +43,29 @@ NAME    = PACKAGE_NAME
 VERSION = PACKAGE_VERSION
 PACKAGE = PACKAGE_TARNAME
 
-message(PACKAGE_SUMMARY+'\n'+PACKAGE_DESCRIPTION)
+_verbose = get_option('VERBOSE')
 
-summary({'PROJECT_NAME'        : PROJECT_NAME,
-         'PROJECT_VERSION'     : PROJECT_VERSION},
-        section: 'Project macros')
-summary({'PACKAGE_NAME'        : PACKAGE_NAME,
-         'PACKAGE_VERSION'     : PACKAGE_VERSION,
-         'PACKAGE_STRING'      : PACKAGE_STRING,
-         'PACKAGE_BUGREPORT'   : PACKAGE_BUGREPORT,
-         'PACKAGE_URL'         : PACKAGE_URL,
-         'PACKAGE_TARNAME'     : PACKAGE_TARNAME,
-         'PACKAGE_VARNAME'     : PACKAGE_VARNAME,
-         'PACKAGE_SUMMARY'     : PACKAGE_SUMMARY,
-         'PACKAGE_DESCRIPTION' : PACKAGE_DESCRIPTION},
-        section: 'Package macros')
-summary({'NAME'                : NAME,
-         'VERSION'             : VERSION,
-         'PACKAGE'             : PACKAGE},
-        section: 'Alias macros')
+if _verbose
+  message(PACKAGE_SUMMARY+'\n'+PACKAGE_DESCRIPTION)
+
+  summary({'PROJECT_NAME'        : PROJECT_NAME,
+           'PROJECT_VERSION'     : PROJECT_VERSION},
+          section: 'Project macros')
+  summary({'PACKAGE_NAME'        : PACKAGE_NAME,
+           'PACKAGE_VERSION'     : PACKAGE_VERSION,
+           'PACKAGE_STRING'      : PACKAGE_STRING,
+           'PACKAGE_BUGREPORT'   : PACKAGE_BUGREPORT,
+           'PACKAGE_URL'         : PACKAGE_URL,
+           'PACKAGE_TARNAME'     : PACKAGE_TARNAME,
+           'PACKAGE_VARNAME'     : PACKAGE_VARNAME,
+           'PACKAGE_SUMMARY'     : PACKAGE_SUMMARY,
+           'PACKAGE_DESCRIPTION' : PACKAGE_DESCRIPTION},
+          section: 'Package macros')
+  summary({'NAME'                : NAME,
+           'VERSION'             : VERSION,
+           'PACKAGE'             : PACKAGE},
+          section: 'Alias macros')
+endif
 
 ################################################################################
 
@@ -103,20 +107,22 @@ configx = configuration_data(
   },
 )
 
-summary({'bindir'         : configx.get('bindir'),
-         'datadir'        : configx.get('datadir'),
-         'includedir'     : configx.get('includedir'),
-         'infodir'        : configx.get('infodir'),
-         'libdir'         : configx.get('libdir'),
-         'libexecdir'     : configx.get('libexecdir'),
-         'localedir'      : configx.get('localedir'),
-         'localstatedir'  : configx.get('localstatedir'),
-         'mandir'         : configx.get('mandir'),
-         'prefix'         : configx.get('prefix'),
-         'sbindir'        : configx.get('sbindir'),
-         'sharedstatedir' : configx.get('sharedstatedir'),
-         'sysconfdir'     : configx.get('sysconfdir')},
-        section: 'Directory macros: meson standard')
+if _verbose
+  summary({'bindir'         : configx.get('bindir'),
+           'datadir'        : configx.get('datadir'),
+           'includedir'     : configx.get('includedir'),
+           'infodir'        : configx.get('infodir'),
+           'libdir'         : configx.get('libdir'),
+           'libexecdir'     : configx.get('libexecdir'),
+           'localedir'      : configx.get('localedir'),
+           'localstatedir'  : configx.get('localstatedir'),
+           'mandir'         : configx.get('mandir'),
+           'prefix'         : configx.get('prefix'),
+           'sbindir'        : configx.get('sbindir'),
+           'sharedstatedir' : configx.get('sharedstatedir'),
+           'sysconfdir'     : configx.get('sysconfdir')},
+          section: 'Directory macros: meson standard')
+endif
 
 ## Directories (autotools compatibility)
 configx.set( 'datarootdir',       configx.get('datadir') )
@@ -135,27 +141,26 @@ configx.set( 'pkglibdir',         configx.get('libdir')/PACKAGE )
 configx.set( 'pkglocalstatedir',  configx.get('localstatedir')/PACKAGE )
 configx.set( 'pkgsharedstatedir', configx.get('sharedstatedir')/PACKAGE )
 
-summary({'datarootdir'       : configx.get('datarootdir'),
-         'docdir'            : configx.get('docdir'),
-         'dvidir'            : configx.get('dvidir'),
-         'exec_prefix'       : configx.get('exec_prefix'),
-         'htmldir'           : configx.get('htmldir'),
-         'oldincludedir'     : configx.get('oldincludedir'),
-         'pdfdir'            : configx.get('pdfdir'),
-         'psdir'             : configx.get('psdir'),
-         'runstatedir'       : configx.get('runstatedir'),
-         'pkglibexecdir'     : configx.get('pkglibexecdir'),
-         'pkgdatadir'        : configx.get('pkgdatadir'),
-         'pkgincludedir'     : configx.get('pkgincludedir'),
-         'pkglibdir'         : configx.get('pkglibdir'),
-         'pkglocalstatedir'  : configx.get('pkglocalstatedir'),
-         'pkgsharedstatedir' : configx.get('pkgsharedstatedir')},
-        section: 'Directory macros: autoconf compatibility')
+if _verbose
+  summary({'datarootdir'       : configx.get('datarootdir'),
+           'docdir'            : configx.get('docdir'),
+           'dvidir'            : configx.get('dvidir'),
+           'exec_prefix'       : configx.get('exec_prefix'),
+           'htmldir'           : configx.get('htmldir'),
+           'oldincludedir'     : configx.get('oldincludedir'),
+           'pdfdir'            : configx.get('pdfdir'),
+           'psdir'             : configx.get('psdir'),
+           'runstatedir'       : configx.get('runstatedir'),
+           'pkglibexecdir'     : configx.get('pkglibexecdir'),
+           'pkgdatadir'        : configx.get('pkgdatadir'),
+           'pkgincludedir'     : configx.get('pkgincludedir'),
+           'pkglibdir'         : configx.get('pkglibdir'),
+           'pkglocalstatedir'  : configx.get('pkglocalstatedir'),
+           'pkgsharedstatedir' : configx.get('pkgsharedstatedir')},
+          section: 'Directory macros: autoconf compatibility')
+endif
 
 ################################################################################
-
-#configx.set('systemd_unitdir',   get_option('systemd_unitdir'))
-#configx.set('systemd_presetdir', get_option('systemd_presetdir'))
 
 _packages_db = '/var/cache/dnf/packages.db'
 configx.set('packages_db',
@@ -169,16 +174,18 @@ configx.set('with-systemd',   get_option('with-systemd'))
 configx.set('with-profile_d', get_option('with-profile_d'))
 configx.set('with-user',      get_option('with-user'))
 
-summary(
-  {
-    'packages_db'      : configx.get('packages_db'),
-    'updates_txt'      : configx.get('updates_txt'),
-    'with-systemd'     : configx.get('with-systemd'),
-    'with-profile_d'   : configx.get('with-profile_d'),
-    'with-user'        : configx.get('with-user'),
-  },
-  section: 'Options'
-)
+if _verbose
+  summary(
+    {
+      'packages_db'      : configx.get('packages_db'),
+      'updates_txt'      : configx.get('updates_txt'),
+      'with-systemd'     : configx.get('with-systemd'),
+      'with-profile_d'   : configx.get('with-profile_d'),
+      'with-user'        : configx.get('with-user'),
+    },
+    section: 'Options'
+  )
+endif
 
 ################################################################################
 

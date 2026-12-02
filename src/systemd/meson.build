@@ -1,5 +1,7 @@
 ## -*- meson -*-
-message(meson.current_build_dir())
+if _verbose
+  message(meson.current_build_dir())
+endif
 
 systemd_unitdir = dependency('systemd',
                              required:true,
@@ -8,13 +10,15 @@ systemd_presetdir = dependency('systemd',
                                required:true,
                                disabler:true).get_variable('systemd_system_preset_dir')
 
-summary(
-  {
-    'systemd_unitdir' : systemd_unitdir,
-    'systemd_presetdir' : systemd_presetdir,
-  },
-  section: 'with-systemd',
-)
+if _verbose
+  summary(
+    {
+      'systemd_unitdir' : systemd_unitdir,
+      'systemd_presetdir' : systemd_presetdir,
+    },
+    section: 'with-systemd',
+  )
+endif
 
 configure_file(
   input         : 'systemd.service.in',

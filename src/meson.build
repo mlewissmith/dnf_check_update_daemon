@@ -1,5 +1,7 @@
 ## -*- meson -*-
-message(meson.current_build_dir())
+if _verbose
+  message(meson.current_build_dir())
+endif
 
 configure_file(
   input         : 'daemon.sh.in',
@@ -10,12 +12,12 @@ configure_file(
   install_mode  : 'rwxr--r--',
 )
 
-if get_option('with-systemd')
-  subdir('systemd')
-endif
-
 if get_option('with-profile_d')
   subdir('profile_d')
+endif
+
+if get_option('with-systemd')
+  subdir('systemd')
 endif
 
 if get_option('with-user')

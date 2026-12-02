@@ -1,5 +1,7 @@
 ## -*- meson -*-
-message(meson.current_build_dir())
+if _verbose
+  message(meson.current_build_dir())
+endif
 
 fs = import('fs')
 
@@ -10,18 +12,17 @@ configx_user.set('__user_notifyd_sh',  configx_user.get('pkglibexecdir')/'user_n
 configx_user.set('__user_pystray_py',  configx_user.get('pkglibexecdir')/'user_pystray.py')
 configx_user.set('__dcud_desktop',     configx_user.get('datadir')/'applications'/'dcud.desktop')
 
-#configx_user.set('__dcud_sh_name',     fs.name(configx_user.get('__dcud_sh')))
-
-
-summary(
-  {
-    '__dcud_sh'         : configx_user.get('__dcud_sh'),
-    '__user_notifyd_sh' : configx_user.get('__user_notifyd_sh'),
-    '__user_pystray_py' : configx_user.get('__user_pystray_py'),
-    '__dcud_desktop'    : configx_user.get('__dcud_desktop'),
-  },
-  section: 'with-user',
-)
+if _verbose
+  summary(
+    {
+      '__dcud_sh'         : configx_user.get('__dcud_sh'),
+      '__user_notifyd_sh' : configx_user.get('__user_notifyd_sh'),
+      '__user_pystray_py' : configx_user.get('__user_pystray_py'),
+      '__dcud_desktop'    : configx_user.get('__dcud_desktop'),
+    },
+    section: 'with-user',
+  )
+endif
 
 configure_file(
   input         : 'dcud.sh.in',
