@@ -12,10 +12,12 @@ updates_txt = os.getenv('@PACKAGE_VARNAME@_TXT', '@updates_txt@')
 assert os.path.exists(updates_txt)
 
 class Pyinotify_ProcessEvent(pyinotify.ProcessEvent):
+    def my_init(self, pystray_icon):
+        self.pystray_icon = pystray_icon
     def process_IN_CLOSE(self,event):
-        pass
+        self.pystray_icon.icon = drawIcon()
 
-def _status(i,q):
+def pystray_menuitem_status(i,q):
     subprocess.run(['zenity',
                     '--text-info',
                     '--title=Updates available',
@@ -23,9 +25,10 @@ def _status(i,q):
                     '--height=576',
                     '--timeout=30',
                     '--font=monospace',
+                    '--checkbox=FIXME',
                     f'--filename={updates_txt}'])
 
-def _stop(i,q):
+def pystray_menuitem_stop(i,q):
     i.stop()
 
 def drawIcon():
@@ -43,16 +46,13 @@ def drawIcon():
               anchor='mm', font=fnt, fill='white', stroke_fill='black', stroke_width=1 )
     return img
 
-def dynamic_icon_callback(notifier,pystray_icon):
-    pystray_icon.icon = drawIcon()
-
 def dynamic_icon(i):
     pyinotify_watchmanager = pyinotify.WatchManager()
     pyinotify_events       = pyinotify.IN_CLOSE_WRITE
-    pyinotify_notifier     = pyinotify.Notifier(pyinotify_watchmanager, Pyinotify_ProcessEvent())
+    pyinotify_notifier     = pyinotify.Notifier(pyinotify_watchmanager,
+                                                Pyinotify_ProcessEvent(pystray_icon=i))
     pyinotify_watchmanager.add_watch(updates_txt, pyinotify_events, rec=False)
-    _dynamic_icon_callback  = functools.partial(dynamic_icon_callback, pystray_icon=i)
-    pyinotify_notifier.loop(callback=_dynamic_icon_callback)
+    pyinotify_notifier.loop()
 
 # default backend 'appindicator' does not support default action
 # gtk backend supports default action (envvar PYSTRAY_BACKEND=gtk)
@@ -61,8 +61,8 @@ pystray_icon = pystray.Icon(
     drawIcon(),
     "@PACKAGE_NAME@",
     menu=pystray.Menu(
-        pystray.MenuItem("Status", _status, default=True),
-        pystray.MenuItem("Quit", _stop),
+        pystray.MenuItem("Status", pystray_menuitem_status, default=True),
+        pystray.MenuItem("Quit", pystray_menuitem_stop),
     )
 )
 
