@@ -3,8 +3,6 @@ if _verbose
   message(meson.current_build_dir())
 endif
 
-fs = import('fs')
-
 configx_user = configuration_data()
 configx_user.merge_from(configx)
 configx_user.set('__dcud_sh',          configx_user.get('bindir')/'dcud.sh')

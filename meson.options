@@ -15,12 +15,12 @@
 # option('opt_ary',      type: 'array')
 # option('opt_arycombo', type: 'array', choices: ['arycombo1', 'arycombo2'])
 
-option('VERBOSE',           type: 'boolean', value: false, description: 'Build verbosity')
-option('packages_db',       type: 'string',  description: '(read) DNF package cache database')
-option('updates_txt',       type: 'string',  description: '(write) Human-readable list of available updates')
-option('with-systemd',      type: 'boolean', value: true, description: 'install systemd service?')
-option('with-profile_d',    type: 'boolean', value: true, description: 'install profile.d scriptlets?')
-option('with-user',         type: 'boolean', value: true, description: 'install user executable?')
+option('packages_db',    type: 'string',  description: '(read) DNF package cache database')
+option('updates_txt',    type: 'string',  description: '(write) Human-readable list of available updates')
+option('with-systemd',   type: 'boolean', value: true,  description: 'install systemd service?')
+option('with-profile_d', type: 'boolean', value: true,  description: 'install profile.d scriptlets?')
+option('with-user',      type: 'boolean', value: true,  description: 'install user executable?')
+option('VERBOSE',        type: 'boolean', value: false, description: 'Build verbosity')
 
 ################################################################################
 ## NO USER SERVICABLE PARTS BELOW

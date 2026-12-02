@@ -21,6 +21,8 @@ Notify users of available package updates.
 
 ################################################################################
 
+fs = import('fs')
+
 PROJECT_NAME    = meson.project_name()
 PROJECT_VERSION = meson.project_version()
 
@@ -190,5 +192,3 @@ endif
 ################################################################################
 
 subdir('src')
-
-

@@ -3,8 +3,6 @@ if _verbose
   message(meson.current_build_dir())
 endif
 
-fs = import('fs')
-
 bash_profile = configx.get('sysconfdir')/'profile.d'/PACKAGE+'.sh'
 
 if _verbose
