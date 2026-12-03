@@ -65,7 +65,9 @@ function _start() {
     then
         _write_pidfile
         trap "rm ${pidfile}; pkill -P ${mypid}" EXIT
-        PYSTRAY_BACKEND=gtk ${user_pystray_py}
+        export PYSTRAY_BACKEND=gtk
+        export DCUD_FONT_TTF="$(fc-match -f %{file} system)"
+        ${user_pystray_py}
     fi
 }
 

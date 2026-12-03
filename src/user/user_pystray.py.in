@@ -7,9 +7,10 @@ import random
 import threading
 import pyinotify
 
-PACKAGE_NAME = '@PACKAGE_NAME@'
 updates_txt = os.getenv('@PACKAGE_VARNAME@_TXT', '@updates_txt@')
 assert os.path.exists(updates_txt)
+PACKAGE_NAME = '@PACKAGE_NAME@'
+dcud_font_ttf = os.environ['DCUD_FONT_TTF']
 
 class Pyinotify_ProcessEvent(pyinotify.ProcessEvent):
     def my_init(self, pystray_icon):
@@ -44,7 +45,7 @@ def drawIcon():
     imgSize = 32
     fntSize = int(imgSize*((3/4)**(wcl-1)))
     img     = Image.new('RGB', (imgSize,imgSize), (rr,rg,rb))
-    fnt     = ImageFont.truetype(r'NotoSans-Bold.ttf', fntSize)
+    fnt     = ImageFont.truetype(dcud_font_ttf, fntSize)
     drw     = ImageDraw.Draw(img)
     drw.text( (imgSize/2,imgSize/2), str(wc),
               anchor='mm', font=fnt, fill='white', stroke_fill='black', stroke_width=1 )
