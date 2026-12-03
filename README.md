@@ -12,9 +12,10 @@ The location of the text file is available at `$DNF_CHECK_UPDATE_DAEMON_TXT`
 
 ## Runtime requirements
 
-- **inotify-tools**
-- **libnotify**
+- `/usr/bin/inotifywait` from **inotify-tools**
 - **python3-pystray**
+- **python3-inotify**
+- **zenity**
 
 ## Compilation
 
