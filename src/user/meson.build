@@ -6,7 +6,6 @@ endif
 configx_user = configuration_data()
 configx_user.merge_from(configx)
 configx_user.set('__dcud_sh',          configx_user.get('bindir')/'dcud.sh')
-configx_user.set('__user_notifyd_sh',  configx_user.get('pkglibexecdir')/'user_notifyd.sh')
 configx_user.set('__user_pystray_py',  configx_user.get('pkglibexecdir')/'user_pystray.py')
 configx_user.set('__dcud_desktop',     configx_user.get('datadir')/'applications'/'dcud.desktop')
 
@@ -14,7 +13,6 @@ if _verbose
   summary(
     {
       '__dcud_sh'         : configx_user.get('__dcud_sh'),
-      '__user_notifyd_sh' : configx_user.get('__user_notifyd_sh'),
       '__user_pystray_py' : configx_user.get('__user_pystray_py'),
       '__dcud_desktop'    : configx_user.get('__dcud_desktop'),
     },
@@ -28,16 +26,6 @@ configure_file(
   configuration : configx_user,
   install       : true,
   install_dir   : fs.parent(configx_user.get('__dcud_sh')),
-  install_mode  : 'rwxr-xr-x',
-  install_tag   : 'user',
-)
-
-configure_file(
-  input         : 'user_notifyd.sh.in',
-  output        : fs.name(configx_user.get('__user_notifyd_sh')),
-  configuration : configx_user,
-  install       : true,
-  install_dir   : fs.parent(configx_user.get('__user_notifyd_sh')),
   install_mode  : 'rwxr-xr-x',
   install_tag   : 'user',
 )

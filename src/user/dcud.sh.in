@@ -11,10 +11,6 @@ pidfile="${piddir}/${DISPLAY}"
 
 updates_txt=${DNF_CHECK_UPDATE_DAEMON_TXT:-@updates_txt@}
 user_pystray_py="@__user_pystray_py@"
-user_notifyd_sh="@__user_notifyd_sh@"
-declare -A pidof
-pidof[pystray]=0
-pidof[notifyd]=0
 
 
 function _usage() {
@@ -69,21 +65,7 @@ function _start() {
     then
         _write_pidfile
         trap "rm ${pidfile}; pkill -P ${mypid}" EXIT
-
-        ${user_notifyd_sh} &
-        pidof[notifyd]=$!
-
-        PYSTRAY_BACKEND=gtk ${user_pystray_py} &
-        pidof[pystray]=$!
-
-        while true
-        do
-            for p in "${pidof[@]}"
-            do
-                kill -0 $p 2>/dev/null || exit 1
-            done
-            sleep 1
-        done
+        PYSTRAY_BACKEND=gtk ${user_pystray_py}
     fi
 }
 
