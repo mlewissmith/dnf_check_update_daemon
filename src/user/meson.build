@@ -5,7 +5,7 @@ endif
 
 configx_user = configuration_data()
 configx_user.merge_from(configx)
-configx_user.set('__dcud_sh',          configx_user.get('bindir')/'dcud.sh')
+configx_user.set('__dcud_sh',          configx_user.get('bindir')/'dcud')
 configx_user.set('__user_pystray_py',  configx_user.get('pkglibexecdir')/'user_pystray.py')
 configx_user.set('__dcud_desktop',     configx_user.get('datadir')/'applications'/'dcud.desktop')
 

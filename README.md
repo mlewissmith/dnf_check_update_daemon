@@ -40,7 +40,7 @@ For detailed build options, inspect `meson.options` and the `meson.build` files
 - system daemon `{prefix}/libexec/dnf_check_update_daemon/daemon.sh`
   + systemd unit `{systemd_unitdir}/dnf_check_update_daemon.service`
   + bash profile.d `{prefix}/profile.d/dnf_check_update_daemon.sh` exporting `$DNF_CHECK_UPDATE_DAEMON_TXT`
-- userspace tool `{prefix}/bin/dcud.sh`
+- userspace tool `{prefix}/bin/dcud`
   + application menu
   + systray icon `{prefix}/libexec/dnf_check_update_daemon/user_pystray.py`
   + user notifications `{prefix}/libexec/dnf_check_update_daemon/user_notifyd.sh`
