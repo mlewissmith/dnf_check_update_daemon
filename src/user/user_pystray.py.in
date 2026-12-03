@@ -16,6 +16,8 @@ class Pyinotify_ProcessEvent(pyinotify.ProcessEvent):
         self.pystray_icon = pystray_icon
     def process_IN_CLOSE(self,event):
         self.pystray_icon.icon = drawIcon()
+    def process_IN_DELETE_SELF(self,event):
+        self.pystray_icon.stop()
 
 def zenity():
     subprocess.run(['zenity',
@@ -50,7 +52,7 @@ def drawIcon():
 
 def dynamic_icon(i):
     pyinotify_watchmanager = pyinotify.WatchManager()
-    pyinotify_events       = pyinotify.IN_CLOSE_WRITE
+    pyinotify_events       = pyinotify.IN_CLOSE_WRITE | pyinotify.IN_DELETE_SELF
     pyinotify_notifier     = pyinotify.Notifier(pyinotify_watchmanager, Pyinotify_ProcessEvent(pystray_icon=i))
     pyinotify_watchmanager.add_watch(path=updates_txt, mask=pyinotify_events)
     pyinotify_notifier.loop()
