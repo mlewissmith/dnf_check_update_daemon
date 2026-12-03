@@ -1,11 +1,11 @@
 ## -*- mode: bash -*-
-[[ $- == *i* ]] || return
 export @PACKAGE_VARNAME@_TXT="@updates_txt@"
-if [[ -s "@updates_txt@" ]]
-then
-    echo "# Updates available"
-    while read line
-    do
-        echo -e "#\t$line"
-    done < "@updates_txt@"
-fi
+# [[ $- == *i* ]] || return
+# if [[ -s "@updates_txt@" ]]
+# then
+#     echo "# Updates available"
+#     while read line
+#     do
+#         echo -e "#\t$line"
+#     done < "@updates_txt@"
+# fi
