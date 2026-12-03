@@ -2,7 +2,7 @@
 
 project(
   'dnf_check_update_daemon',
-  version: '1.0.1',
+  version: '1.1.0',
   default_options: [
     ## define options in file 'meson.options'
     ## expand options in 'configx' below
