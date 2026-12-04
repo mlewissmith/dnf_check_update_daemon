@@ -15,6 +15,39 @@ updates_txt=${DNF_CHECK_UPDATE_DAEMON_TXT:-@updates_txt@}
 user_pystray_py="@__user_pystray_py@"
 
 
+declare -A conf
+conf[DCUD_1]=default1
+conf[DCUD_2]=default2
+conf[DCUD_3]=default3
+conf[DCUD_4]=default4
+
+function decho() {
+    echo >&2 ": $@"
+}
+
+oIFS="$IFS"
+for conffile in ".${myname}" "${xdg_config_home}/${myname}" "@sysconfdir@/${myname}"
+do
+    decho "try $conffile"
+    [[ -e $conffile ]] || continue
+    IFS=$'\n'
+    for confline in $(grep -E '^\w+=.+' ${conffile})
+    do
+        IFS='=' read var val <<< "${confline}"
+        if [[ ! -v ${var} ]]
+        then
+            export ${var}=$val
+            conf[$var]="$val"
+        fi
+    done
+    for v in "${!conf[@]}"
+    do
+        export $v=${conf[$v]}
+    done
+done
+IFS=$oIFS
+
+
 function _usage() {
     cat <<EOF
 @PACKAGE_NAME@ @PACKAGE_VERSION@
@@ -52,7 +85,6 @@ function _status() {
         echo "# '${myname}' is not running"
     else
         echo "# '${myname}' is running with pid [${_pid}]"
-        echo "# piddir ${piddir}"
     fi
     if
         [[ -s "${updates_txt}" ]]
@@ -60,6 +92,12 @@ function _status() {
         echo "# Updates available:"
         cat "${updates_txt}"
     fi
+
+    for v in "${!conf[@]}"
+    do
+        decho "conf[$v]=${conf[$v]}"
+        decho " env[$v]=${!v}"
+    done
 }
 
 function _start() {
