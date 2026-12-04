@@ -50,6 +50,7 @@ function _status() {
         echo "# '${myname}' is not running"
     else
         echo "# '${myname}' is running with pid [${_pid}]"
+        echo "# piddir ${piddir}"
     fi
     if
         [[ -s "${updates_txt}" ]]
@@ -64,7 +65,9 @@ function _start() {
         [[ -z $(_read_pidfile) ]]
     then
         _write_pidfile
-        trap "rm ${pidfile}; pkill -P ${mypid}" EXIT
+        tmpdir=$(mktemp -d -p ${piddir} dcud.XXXXXXXX)
+        trap "rm ${pidfile}; rm -vr ${tmpdir} ; pkill -P ${mypid}" EXIT
+        export TMPDIR=${tmpdir}
         export PYSTRAY_BACKEND=gtk
         export DCUD_FONT_TTF="$(fc-match -f %{file} system)"
         ${user_pystray_py}
