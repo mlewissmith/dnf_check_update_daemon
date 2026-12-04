@@ -7,10 +7,11 @@ import random
 import threading
 import pyinotify
 
-updates_txt = os.getenv('@PACKAGE_VARNAME@_TXT', '@updates_txt@')
+updates_txt = os.environ['@PACKAGE_VARNAME@_TXT']
 assert os.path.exists(updates_txt)
 PACKAGE_NAME = '@PACKAGE_NAME@'
-dcud_font_ttf = os.environ['DCUD_FONT_TTF']
+dcud_icon_font_ttf = os.environ['DCUD_ICON_FONT_TTF']
+dcud_status_font = os.environ['DCUD_STATUS_FONT']
 
 class Pyinotify_ProcessEvent(pyinotify.ProcessEvent):
     def my_init(self, pystray_icon):
@@ -26,7 +27,7 @@ def zenity():
                     f'--title={PACKAGE_NAME}',
                     '--width=768',
                     '--height=576',
-                    '--font=monospace',
+                    f'--font={dcud_status_font}',
                     f'--filename={updates_txt}'])
 
 def pystray_menuitem_status(i,q):
@@ -45,7 +46,7 @@ def drawIcon():
     imgSize = 32
     fntSize = int(imgSize*((3/4)**(wcl-1)))
     img     = Image.new('RGB', (imgSize,imgSize), (rr,rg,rb))
-    fnt     = ImageFont.truetype(dcud_font_ttf, fntSize)
+    fnt     = ImageFont.truetype(dcud_icon_font_ttf, fntSize)
     drw     = ImageDraw.Draw(img)
     drw.text( (imgSize/2,imgSize/2), str(wc),
               anchor='mm', font=fnt, fill='white', stroke_fill='black', stroke_width=1 )
