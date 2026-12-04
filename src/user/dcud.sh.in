@@ -6,8 +6,10 @@ myname="$(basename ${me})"
 mydir="$(dirname ${me})"
 mypid="$$"
 
+xdg_config_home="${XDG_CONFIG_HOME:-${HOME}/.config}"
+
 piddir="${XDG_RUNTIME_DIR}/@PACKAGE_NAME@"
-pidfile="${piddir}/${DISPLAY}"
+pidfile="${piddir}/${myname}${DISPLAY:-}"
 
 updates_txt=${DNF_CHECK_UPDATE_DAEMON_TXT:-@updates_txt@}
 user_pystray_py="@__user_pystray_py@"
@@ -61,12 +63,13 @@ function _status() {
 }
 
 function _start() {
+    : ${DISPLAY:?}
     if
         [[ -z $(_read_pidfile) ]]
     then
         _write_pidfile
-        tmpdir=$(mktemp -d -p ${piddir} dcud.XXXXXXXX)
-        trap "rm ${pidfile}; rm -vr ${tmpdir} ; pkill -P ${mypid}" EXIT
+        tmpdir=$(mktemp -d -p ${piddir} ${myname}-${mypid}.XXX)
+        trap "rm ${pidfile}; rm -r ${tmpdir} ; pkill -P ${mypid}" EXIT
         export TMPDIR=${tmpdir}
         export PYSTRAY_BACKEND=gtk
         export DCUD_FONT_TTF="$(fc-match -f %{file} system)"
@@ -80,7 +83,7 @@ function _stop() {
 }
 
 function _settings() {
-    local xdg_autostart_dir="${XDG_CONFIG_HOME:-${HOME}/.config/autostart}"
+    local xdg_autostart_dir="${xdg_config_home}/autostart"
     [[ -d "${xdg_autostart_dir}" ]] || return
     local dcud_desktopfile="@__dcud_desktop@"
     [[ -e "${dcud_desktopfile}" ]] || return
