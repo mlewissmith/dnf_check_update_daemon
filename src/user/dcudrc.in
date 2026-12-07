@@ -1,8 +1,23 @@
+## File to monitor
 @PACKAGE_VARNAME@_TXT=@updates_txt@
+
+## Systray icon size, pixels
 DCUD_ICON_SIZE=24
+
+## Systray icon font
 DCUD_ICON_FONT=system
+
+## Systray status window display font
 DCUD_STATUS_FONT=monospace
+
+## Systray status window width, pixels
 DCUD_STATUS_WIDTH=768
+
+## Systray status window height, pixels
 DCUD_STATUS_HEIGHT=576
+
+## `pystray` display backend
+## See https://pystray.readthedocs.io/en/latest/usage.html
+## appindicator | gtk | xorg
 PYSTRAY_BACKEND=gtk
 
