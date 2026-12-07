@@ -89,11 +89,6 @@ function _status() {
         echo "# Updates available:"
         cat "${updates_txt}"
     fi
-
-    for v in "${!conf[@]}"
-    do
-        echo "[DEBUG] $v=${!v}"
-    done
 }
 
 function _start() {
