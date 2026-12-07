@@ -8,6 +8,7 @@ configx_user.merge_from(configx)
 configx_user.set('__dcud_sh',          configx_user.get('bindir')/'dcud')
 configx_user.set('__user_pystray_py',  configx_user.get('pkglibexecdir')/'user_pystray.py')
 configx_user.set('__dcud_desktop',     configx_user.get('datadir')/'applications'/'dcud.desktop')
+configx_user.set('__dcudrc',           configx_user.get('sysconfdir')/'dcudrc')
 
 if _verbose
   summary(
@@ -62,4 +63,14 @@ install_data(
                            required:true,
                            disabler:true).get_variable('completionsdir'),
   rename      : fs.name(configx_user.get('__dcud_sh')),
+)
+
+configure_file(
+  input         : 'dcudrc.in',
+  output        : fs.name(configx_user.get('__dcudrc')),
+  configuration : configx_user,
+  install       : true,
+  install_dir   : fs.parent(configx_user.get('__dcudrc')),
+  install_mode  : 'rw-r--r--',
+  install_tag   : 'user',
 )

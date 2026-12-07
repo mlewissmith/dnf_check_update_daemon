@@ -13,7 +13,7 @@ pidfile="${piddir}/${DISPLAY:-}"
 
 user_pystray_py="@__user_pystray_py@"
 
-conffile_system="@sysconfdir@/${myname}"
+conffile_system="@__dcudrc@"
 conffile_user="${xdg_config_home}/${myname}"
 conffile_pwd="${PWD}/.${myname}"
 declare -A conf
@@ -116,6 +116,21 @@ function _stop() {
 }
 
 function _settings() {
+    echo "User settings '${conffile_user}'"
+    select _reply in create edit delete done
+    do
+        case $_reply in
+            create)
+                cp -fv ${conffile_system} ${conffile_user} ;;
+            edit)
+                ${EDITOR:-vi} ${conffile_user} ;;
+            delete)
+                rm -fv ${conffile_user} ;;
+            done)
+                break ;;
+        esac
+    done
+
     local xdg_autostart_dir="${xdg_config_home}/autostart"
     [[ -d "${xdg_autostart_dir}" ]] || return
     local dcud_desktopfile="@__dcud_desktop@"
@@ -123,17 +138,15 @@ function _settings() {
     local user_desktopfile="${xdg_autostart_dir}/@PACKAGE_NAME@.desktop"
     echo "Autostart '${myname}' on session start?"
     local _reply=
-    select _reply in yes no
+    select _reply in yes no done
     do
         case $_reply in
             yes)
-                ln -fsv "${dcud_desktopfile}" "${user_desktopfile}"
-                break
-                ;;
+                ln -fsv "${dcud_desktopfile}" "${user_desktopfile}" ;;
             no)
-                rm -fv "${user_desktopfile}"
-                break
-                ;;
+                rm -fv "${user_desktopfile}" ;;
+            done)
+                break ;;
         esac
     done
 }
