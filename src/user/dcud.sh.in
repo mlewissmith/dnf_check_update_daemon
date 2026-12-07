@@ -19,8 +19,11 @@ conffile_pwd="${PWD}/.${myname}"
 declare -A conf
 conf[@PACKAGE_VARNAME@_TXT]="@updates_txt@"
 conf[PYSTRAY_BACKEND]=gtk
+conf[DCUD_ICON_SIZE]=24
 conf[DCUD_ICON_FONT]=system
 conf[DCUD_STATUS_FONT]=monospace
+conf[DCUD_STATUS_WIDTH]=768
+conf[DCUD_STATUS_HEIGHT]=576
 
 for conffile in "${conffile_system}" "${conffile_user}" "${conffile_pwd}"
 do
@@ -99,10 +102,10 @@ function _start() {
         [[ -z $(_read_pidfile) ]]
     then
         _write_pidfile
-        tmpdir=$(mktemp -d -p ${piddir} ${myname}-${mypid}.XXX)
+        tmpdir="$(mktemp -d -p ${piddir} ${myname}-${mypid}.XXX)"
         trap "rm ${pidfile}; rm -r ${tmpdir} ; pkill -P ${mypid}" EXIT
-        export TMPDIR=${tmpdir}
-        export DCUD_ICON_FONT_TTF="$(fc-match -f %{file} ${DCUD_ICON_FONT})"
+        export TMPDIR="${tmpdir}"
+        export DCUD_ICON_FONT_TTF="$(fc-match -f %{file} '${DCUD_ICON_FONT}')"
         ${user_pystray_py}
     fi
 }

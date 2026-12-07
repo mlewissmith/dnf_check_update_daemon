@@ -9,9 +9,13 @@ import pyinotify
 
 updates_txt = os.environ['@PACKAGE_VARNAME@_TXT']
 assert os.path.exists(updates_txt)
-PACKAGE_NAME = '@PACKAGE_NAME@'
+
+PACKAGE_NAME       = '@PACKAGE_NAME@'
 dcud_icon_font_ttf = os.environ['DCUD_ICON_FONT_TTF']
-dcud_status_font = os.environ['DCUD_STATUS_FONT']
+dcud_icon_size     = os.environ['DCUD_ICON_SIZE']
+dcud_status_font   = os.environ['DCUD_STATUS_FONT']
+dcud_status_width  = os.environ['DCUD_STATUS_WIDTH']
+dcud_status_height = os.environ['DCUD_STATUS_HEIGHT']
 
 class Pyinotify_ProcessEvent(pyinotify.ProcessEvent):
     def my_init(self, pystray_icon):
@@ -25,8 +29,8 @@ def zenity():
     subprocess.run(['zenity',
                     '--text-info',
                     f'--title={PACKAGE_NAME}',
-                    '--width=768',
-                    '--height=576',
+                    f'--width={dcud_status_width}',
+                    f'--height={dcud_status_height}',
                     f'--font={dcud_status_font}',
                     f'--filename={updates_txt}'])
 
@@ -43,7 +47,7 @@ def drawIcon():
     rb      = random.randrange(255)
     wc      = len(open(updates_txt).readlines())
     wcl     = len(str(wc))
-    imgSize = 32
+    imgSize = int(dcud_icon_size)
     fntSize = int(imgSize*((3/4)**(wcl-1)))
     img     = Image.new('RGB', (imgSize,imgSize), (rr,rg,rb))
     fnt     = ImageFont.truetype(dcud_icon_font_ttf, fntSize)
