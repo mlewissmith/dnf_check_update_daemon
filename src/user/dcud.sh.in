@@ -100,7 +100,7 @@ function _start() {
         tmpdir="$(mktemp -d -p ${piddir} ${myname}-${mypid}.XXX)"
         trap "rm ${pidfile}; rm -r ${tmpdir} ; pkill -P ${mypid}" EXIT
         export TMPDIR="${tmpdir}"
-        export DCUD_ICON_FONT_TTF="$(fc-match -f %{file} '${DCUD_ICON_FONT}')"
+        export DCUD_ICON_FONT_TTF="$(fc-match -f %{file} "${DCUD_ICON_FONT}")"
         ${user_pystray_py}
     fi
 }

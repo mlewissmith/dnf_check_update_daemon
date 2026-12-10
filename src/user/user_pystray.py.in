@@ -49,11 +49,10 @@ def drawIcon():
     wcl     = len(str(wc))
     imgSize = int(dcud_icon_size)
     fntSize = int(imgSize*((3/4)**(wcl-1)))
-    img     = Image.new('RGB', (imgSize,imgSize), (rr,rg,rb))
+    img     = Image.new('RGBA', (imgSize,imgSize), (255,255,255,0))
     fnt     = ImageFont.truetype(dcud_icon_font_ttf, fntSize)
     drw     = ImageDraw.Draw(img)
-    drw.text( (imgSize/2,imgSize/2), str(wc),
-              anchor='mm', font=fnt, fill='white', stroke_fill='black', stroke_width=1 )
+    drw.text( (imgSize/2,imgSize/2), str(wc), anchor='mm', font=fnt, fill='black')
     return img
 
 def dynamic_icon(i):
